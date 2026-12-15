@@ -1,0 +1,140 @@
+/* Universal selector */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  min-height: 100vh;
+  background-color: antiquewhite;
+}
+
+.weather-container {
+  width: 90%; /* it means parent ki width ka 90%*/
+  max-width: 450px; /* container 450px se jyada wide nahi hoga*/
+  margin: auto; /*available horizontal space ko dono taraf equally distribute karta hai (jab width constrained ho).*/
+  padding: 30px; /* iska matlab card ke andar chaaron taraf 30px spacing.*/
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /*- 0 = horizontal shadow offset
+- 8px = vertical offset
+- 25px = blur
+- rgba(...) = shadow colour and transparency*/
+}
+
+.search-box {
+  display: flex;
+  gap: 10px; /* input aur search button ke beech space */
+  align-items: center;
+}
+
+.search-box input {
+  flex: 1; /*Ye element ko flex container ke andar available extra space lene deta hai.*/
+
+  padding: 12px;
+  border: 1px solid grey;
+  border-radius: 12px;
+  outline: 2px solid #3b82f6;
+  font-size: 16px;
+}
+
+#searchBtn{
+    background-color: rgb(197, 195, 195);
+    color: black;
+    padding: 10px;
+    border: 1px solid grey;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#searchBtn:hover {
+    background-color: #333;
+    color: white;
+}
+
+.weather-details {
+    /* Grid activate karo */
+    display: grid;
+    /* Two equal columns banao */
+    grid-template-columns: repeat(2, 1fr);
+    /* Cards ke beech gap do */
+    gap: 15px;
+}
+
+
+/* Weather details cards */
+.weather-details p {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* City name */
+#cityName {
+    text-align: center;
+    font-size: 28px;
+    margin: 20px 0 10px;
+}
+
+/* Temperature */
+#temperature {
+    text-align: center;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+/* Weather condition and Day/Night */
+#weatherCondition,
+#dayStatus {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+/* Error and loading messages */
+#errorMessage,
+#loadingMessage {
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Day theme */
+body.day-theme {
+    background: linear-gradient(135deg, #56CCF2, #2F80ED);
+    color: #172554;
+    transition: background 0.5s ease;
+}
+
+/* Night theme */
+body.night-theme {
+    background: linear-gradient(135deg, #141E30, #243B55);
+    color: white;
+    transition: background 0.5s ease;
+}
+
+/* Main weather card */
+.weather-container {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .weather-container {
+        padding: 20px;
+        width: 92%;
+    }
+
+    #temperature {
+        font-size: 40px;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+}
